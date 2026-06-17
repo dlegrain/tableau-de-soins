@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tableau de soins — démo AI Shift</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">🏥</span>
+      <div>
+        <h1>Tableau de soins</h1>
+        <p class="sub">Conçu par <strong>Diederick Legrain</strong> · <a href="https://ai-shift.be" target="_blank" rel="noopener">AI Shift</a></p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <input id="search" type="search" placeholder="Rechercher un patient…" />
+      <button id="add-btn" class="btn-primary">+ Patient</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside id="palette" class="palette">
+      <div class="palette-title">Modules de soins</div>
+      <p class="palette-hint">Glissez un module sur un patient. Glissez-le ici pour le retirer.</p>
+      <!-- groupes injectés par render.js -->
+    </aside>
+
+    <section id="patients" class="patients">
+      <!-- cartes patients injectées par render.js -->
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-card">
+      <div class="footer-logo"><img src="assets/logo-aishift.png" alt="AI Shift" /></div>
+      <div class="footer-text">
+        <h2>Diederick Legrain</h2>
+        <p>AI Shift — conseil &amp; formation en intelligence artificielle pour les organisations.</p>
+        <div class="footer-links">
+          <a class="btn-cta" href="https://ai-shift.be" target="_blank" rel="noopener">Visiter ai-shift.be</a>
+          <a href="https://www.linkedin.com/in/dlegrain/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:dlegrain@gmail.com">Contact</a>
+        </div>
+      </div>
+    </div>
+    <p class="copy">© 2026 AI Shift · Diederick Legrain — démo (données en local storage)</p>
+  </footer>
+
+  <!-- Modale ajout patient -->
+  <div id="modal" class="modal">
+    <form id="patient-form" class="modal-box">
+      <div class="modal-head">
+        <h3>Nouveau patient</h3>
+        <button type="button" id="modal-close" class="card-del">✕</button>
+      </div>
+      <label>Prénom<input id="f-prenom" type="text" required autocomplete="off" /></label>
+      <label>Nom<input id="f-nom" type="text" required autocomplete="off" /></label>
+      <label>Date de naissance<input id="f-naissance" type="date" /></label>
+      <label>Chambre<input id="f-chambre" type="text" autocomplete="off" placeholder="ex. 204" /></label>
+      <div class="modal-actions">
+        <button type="button" id="modal-cancel" class="btn-ghost">Annuler</button>
+        <button type="submit" class="btn-primary">Ajouter</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/patients.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/dragdrop.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

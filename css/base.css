@@ -1,0 +1,57 @@
+/* Base : reset, variables, layout général */
+:root {
+  --bg: #f1f5f9;
+  --panel: #ffffff;
+  --ink: #0f172a;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --accent: #0ea5e9;
+  --accent-dark: #0369a1;
+  --radius: 14px;
+  --shadow: 0 1px 3px rgba(15, 23, 42, .08), 0 8px 24px rgba(15, 23, 42, .06);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--ink); min-height: 100vh; }
+a { color: var(--accent-dark); }
+
+/* Topbar */
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; padding: 14px 24px; background: var(--panel);
+  border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20;
+}
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand-mark {
+  font-size: 26px; width: 48px; height: 48px; display: grid; place-items: center;
+  background: linear-gradient(135deg, #e0f2fe, #bae6fd); border-radius: 12px;
+}
+.topbar h1 { font-size: 19px; margin: 0; letter-spacing: -.01em; }
+.sub { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+.topbar-actions { display: flex; align-items: center; gap: 10px; }
+#search {
+  padding: 9px 14px; border: 1px solid var(--line); border-radius: 10px;
+  font-size: 14px; width: 240px; background: #f8fafc;
+}
+#search:focus { outline: none; border-color: var(--accent); background: #fff; }
+
+/* Layout principal */
+.layout {
+  display: grid; grid-template-columns: 290px 1fr; gap: 22px;
+  padding: 22px 24px; align-items: start; max-width: 1500px; margin: 0 auto;
+}
+@media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+
+/* Boutons */
+.btn-primary {
+  background: var(--accent); color: #fff; border: none; border-radius: 10px;
+  padding: 9px 16px; font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.btn-primary:hover { background: var(--accent-dark); }
+.btn-ghost {
+  background: transparent; color: var(--muted); border: 1px solid var(--line);
+  border-radius: 10px; padding: 9px 16px; font-size: 14px; cursor: pointer;
+}
+.btn-ghost:hover { background: #f1f5f9; }
